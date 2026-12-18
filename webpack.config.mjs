@@ -7,12 +7,6 @@ import ZipPlugin from 'zip-webpack-plugin';
 
 const { version } = JSON.parse(readFileSync('src/manifest.json', 'utf8'));
 
-const chromium = {
-	url: 'https://chromium.googlesource.com/devtools/devtools-frontend/+/9708a7d8f867a13aab9a5d47ae785fce5df0310d/front_end/devtools_compatibility.js?format=TEXT',
-	licenseUrl:
-		'https://chromium.googlesource.com/devtools/devtools-frontend/+/9708a7d8f867a13aab9a5d47ae785fce5df0310d/LICENSE?format=TEXT',
-};
-
 const escapeHTML = text =>
 	text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
@@ -33,7 +27,7 @@ export default (env = {}) => ({
 	optimization: { minimize: false },
 	experiments: {
 		buildHttp: {
-			allowedUris: [chromium.url, chromium.licenseUrl],
+			allowedUris: ['https://chromium.googlesource.com/devtools/devtools-frontend/'],
 			cacheLocation: resolve('upstream-cache'),
 			lockfileLocation: resolve('webpack.http.lock'),
 			frozen: false,
@@ -84,7 +78,7 @@ export default (env = {}) => ({
 			minify: false,
 			templateContent: ({ compilation }) => {
 				const upstream = [...compilation.modules].find(
-					module => module.resource === chromium.licenseUrl,
+					module => module.resource?.endsWith('/LICENSE?format=TEXT'),
 				);
 				if (!upstream) {
 					throw new Error('Chromium license module is missing.');
