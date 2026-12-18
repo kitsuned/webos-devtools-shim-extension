@@ -77,8 +77,8 @@ export default (env = {}) => ({
 			inject: false,
 			minify: false,
 			templateContent: ({ compilation }) => {
-				const upstream = [...compilation.modules].find(
-					module => module.resource?.endsWith('/LICENSE?format=TEXT'),
+				const upstream = [...compilation.modules].find(module =>
+					module.resource?.endsWith('/LICENSE?format=TEXT'),
 				);
 				if (!upstream) {
 					throw new Error('Chromium license module is missing.');
