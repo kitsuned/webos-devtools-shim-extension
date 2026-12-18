@@ -1,0 +1,35 @@
+:root {
+	color-scheme: light dark;
+	color: CanvasText;
+	background: Canvas;
+	font:
+		14px/1.5 system-ui,
+		sans-serif;
+}
+
+body {
+	max-width: 720px;
+	margin: 32px auto;
+	padding: 0 16px;
+}
+
+h1 {
+	font-size: 20px;
+}
+
+h2 {
+	font-size: 16px;
+	margin-top: 32px;
+}
+
+code,
+pre {
+	font:
+		12px/1.5 ui-monospace,
+		monospace;
+}
+
+pre {
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}

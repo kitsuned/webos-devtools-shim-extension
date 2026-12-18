@@ -1,0 +1,51 @@
+{
+	"manifest_version": 3,
+	"name": "Legacy webOS DevTools Shim",
+	"version": "1.0.0",
+	"description": "Compatibility shim for the legacy LG webOS TV Web Inspector (DevTools)",
+	"minimum_chrome_version": "112",
+	"content_scripts": [
+		{
+			"matches": [
+				"http://*:9998/webkit/inspector/inspector.html*",
+				"http://*:9998/devtools/devtools.html*",
+				"http://*:9998/devtools/inspector.html*",
+				"http://*:9998/devtools/toolbox.html*",
+				"http://*:9999/webkit/inspector/inspector.html*",
+				"http://*:9999/devtools/devtools.html*",
+				"http://*:9999/devtools/inspector.html*",
+				"http://*:9999/devtools/toolbox.html*"
+			],
+			"js": ["status.js"],
+			"run_at": "document_start",
+			"world": "ISOLATED",
+			"all_frames": false
+		},
+		{
+			"matches": [
+				"http://*:9998/webkit/inspector/inspector.html*",
+				"http://*:9998/devtools/devtools.html*",
+				"http://*:9998/devtools/inspector.html*",
+				"http://*:9998/devtools/toolbox.html*",
+				"http://*:9999/webkit/inspector/inspector.html*",
+				"http://*:9999/devtools/devtools.html*",
+				"http://*:9999/devtools/inspector.html*",
+				"http://*:9999/devtools/toolbox.html*"
+			],
+			"js": ["shim.js"],
+			"run_at": "document_start",
+			"world": "MAIN",
+			"all_frames": false
+		}
+	],
+	"action": {
+		"default_popup": "popup.html",
+		"default_title": "Legacy webOS DevTools Shim"
+	},
+	"icons": {
+		"16": "icons/16.png",
+		"32": "icons/32.png",
+		"48": "icons/48.png",
+		"128": "icons/128.png"
+	}
+}

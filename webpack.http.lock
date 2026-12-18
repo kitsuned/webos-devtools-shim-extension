@@ -1,0 +1,5 @@
+{
+  "https://chromium.googlesource.com/devtools/devtools-frontend/+/9708a7d8f867a13aab9a5d47ae785fce5df0310d/LICENSE?format=TEXT": { "integrity": "sha512-vxU/AqR/SXr0hugRPTZP/B1jjFL3SU3iotefv6udCdml22rtWyfWaPvOw5u4X/ActwTQckH1P/kGq/52m7p7Xw==", "contentType": "text/plain; charset=utf-8" },
+  "https://chromium.googlesource.com/devtools/devtools-frontend/+/9708a7d8f867a13aab9a5d47ae785fce5df0310d/front_end/devtools_compatibility.js?format=TEXT": { "integrity": "sha512-V49UaL6FZCBAUhjV7rjvYjqSlSVdPOStxVZGF9XVjXd7T8jA0B8UAxiIrqsLk8zh3Mmbg+cTYp4PeEcFp7i4gw==", "contentType": "text/plain; charset=utf-8" },
+  "version": 1
+}
